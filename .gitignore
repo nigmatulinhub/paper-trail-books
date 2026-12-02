@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local-only data
+db.sqlite3
+media/
+staticfiles/
+.env
+
+# Build output
+dist/
+
+# Editors
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
