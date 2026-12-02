@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Books – Paper Trail Books{% endblock %}
+
+{% block content %}
+{% if query %}
+<h1 class="h3 mb-1">Search results for "{{ query }}"</h1>
+<p class="text-secondary">{{ books|length }} book{{ books|length|pluralize }} found. <a href="{% url 'catalog:home' %}">Show all books</a></p>
+{% else %}
+<h1 class="h3 mb-3">Books</h1>
+{% endif %}
+
+<p class="mb-4">
+  <a href="{% url 'catalog:home' %}" class="badge rounded-pill {% if not category_slug %}text-bg-dark{% else %}text-bg-light border{% endif %} text-decoration-none me-1">All</a>
+  {% for category in categories %}
+  <a href="?category={{ category.slug }}" class="badge rounded-pill {% if category.slug == category_slug %}text-bg-dark{% else %}text-bg-light border{% endif %} text-decoration-none me-1">{{ category.name }}</a>
+  {% endfor %}
+</p>
+
+<div class="row row-cols-2 row-cols-md-4 g-3">
+  {% for book in books %}
+  <div class="col">
+    <div class="card h-100">
+      {% if book.cover %}<img src="{{ book.cover.url }}" class="card-img-top book-cover" alt="Cover of {{ book.title }}">{% endif %}
+      <div class="card-body">
+        <h2 class="h6 card-title"><a href="{% url 'catalog:book_detail' book.id %}" class="stretched-link text-decoration-none text-reset">{{ book.title }}</a></h2>
+        <p class="card-text small text-secondary mb-1">{{ book.author }}</p>
+        <p class="card-text fw-semibold">${{ book.price }}</p>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No books found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

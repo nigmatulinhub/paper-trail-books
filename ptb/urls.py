@@ -8,6 +8,7 @@ from . import views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", views.health, name="health"),
+    path("", include("catalog.urls")),
 ]
 
 if settings.DEBUG and hasattr(settings, "MEDIA_URL"):

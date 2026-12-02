@@ -1,0 +1,30 @@
+/* Shop-wide styles. Bootstrap does most of the work; Jonathan extends this. */
+.book-cover {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* Forms rendered with {{ form.as_p }} (login, register, checkout) */
+.simple-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.simple-form input:not([type="checkbox"]):not([type="hidden"]),
+.simple-form select {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+}
+.simple-form .helptext,
+.simple-form .helptext ul {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+.simple-form .errorlist {
+  color: #b02a37;
+  padding-left: 1rem;
+  margin-bottom: 0.25rem;
+}
